@@ -1,0 +1,19 @@
+This file contains the project's copypastable boilerplate comment headers.
+
+Boilerplate for C-like languages:
+
+/*****************************************************************************\
+ *                                   Codex                                   *
+ *                                                                           *
+ *                        Copyright (C) 2022 Aquefir.                        *
+ *                Released under THE STRONGEST PUBLIC LICENSE                *
+\*****************************************************************************/
+
+Hash-based boilerplate (Python, POSIX shell, Makefile):
+
+###############################################################################
+##                                   Codex                                   ##
+##                                                                           ##
+##                        Copyright (C) 2022 Aquefir.                        ##
+##                Released under THE STRONGEST PUBLIC LICENSE                ##
+###############################################################################
