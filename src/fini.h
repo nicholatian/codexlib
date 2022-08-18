@@ -8,8 +8,8 @@
 #ifndef INC__CODEXLIB_FINI_H
 #define INC__CODEXLIB_FINI_H
 
-#include "state.h"
+#include <codexlib/codex.h>
 
-void codex_fini( struct codex_state * );
+#include "state.h"
 
 #endif /* INC__CODEXLIB_FINI_H */

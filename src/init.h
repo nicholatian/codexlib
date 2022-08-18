@@ -8,16 +8,10 @@
 #ifndef INC__CODEXLIB_INIT_H
 #define INC__CODEXLIB_INIT_H
 
+#include <codexlib/codex.h>
+#include <uni/err.h>
+#include <uni/memory.h>
+
 #include "state.h"
-
-#if defined( CFG_DOS ) || defined( CFG_IBMPC )
-
-struct codex_state codex_init( char );
-
-#else /* hosted platform */
-
-struct codex_state codex_init( const char * );
-
-#endif /* defined( CFG_DOS ) || defined( CFG_IBMPC ) */
 
 #endif /* INC__CODEXLIB_INIT_H */

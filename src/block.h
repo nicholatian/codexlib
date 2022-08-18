@@ -8,43 +8,49 @@
 #ifndef INC__CODEXLIB_BLOCK_H
 #define INC__CODEXLIB_BLOCK_H
 
+#include <codexlib/codex.h>
+
+#define _XOPEN_SOURCE 700
+
+#include <dirent.h>
 #include <uni/decl.h>
 #include <uni/types/int.h>
+#include <unistd.h>
+#include <sys/types.h>
 
-enum codex_block_coding
-{
-	CODEX_BLOCK_CODING_UNDEF,
-	CODEX_BLOCK_CODING_BINARY,
-	CODEX_BLOCK_CODING_CP437,
-	CODEX_BLOCK_CODING_UTF8
-};
+#include "state.h"
 
-enum codex_block_create_retval
+enum
 {
-	CODEX_BLOCK_CREATE_OK,
-	CODEX_BLOCK_CREATE_EXISTS,
-	CODEX_BLOCK_CREATE_OOM
+	/* number of octets in a codex block. */
+	CODEX_BLOCK_DATA_SZ = 65536,
+	/* div by 4 since coding takes up 2 bits, which is 1/4 of an octet */
+	CODEX_CODING_FACTOR = 4
 };
 
 struct codex_block_mdata
 {
-	/* lower 32 bits of the block's epoch, denominated in seconds since
+	/* the block's epoch, denominated in seconds since
 	 * January 1, 1970 UTC. */
-	u32 epoch_lo;
-	/* upper 32 bits of the block's epoch, denominated in seconds since
-	 * January 1, 1970 UTC. */
-	s32 epoch_hi;
+	s64 epoch;
 	/* the time the block was created, denominated in seconds relative
 	 * to the block's epoch. */
-	s32 time_create;
+	s32 ctime;
 	/* the time the block was last modified, denominated in seconds
 	 * relative to the block's epoch. */
-	s32 time_modify;
+	s32 mtime;
 	/* the time the block was last accessed, denominated in seconds
 	 * relative to the block's epoch. */
-	s32 time_access;
+	s32 atime;
 	/* this data is reserved and must be set to and kept at zero. */
 	u8 reserved[492];
+} UNI_PACKED;
+
+struct codex_block
+{
+	u8 data[CODEX_BLOCK_DATA_SZ];
+	u8 coding[CODEX_BLOCK_DATA_SZ / CODEX_CODING_FACTOR];
+	struct codex_block_mdata mdata;
 } UNI_PACKED;
 
 #endif /* INC__CODEXLIB_BLOCK_H */

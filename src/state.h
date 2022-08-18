@@ -14,18 +14,19 @@
 
 enum
 {
-	CODEX_MAX_BLOCKS = 24,
-	CODEX_BLOCK_SIZE = 65536,
-	/* div by 4 since coding takes up 2 bits, which is 1/4 of an octet */
-	CODEX_CODING_FACTOR = 4
+	CODEX_MAX_OPEN_BLOCKS = 24
 };
 
 struct codex_state
 {
-	u8 addr[CODEX_MAX_BLOCKS * 6];
-	u8 block[CODEX_MAX_BLOCKS][65536];
-	u8 coding[CODEX_MAX_BLOCKS][CODEX_BLOCK_SIZE / CODEX_CODING_FACTOR];
-	struct codex_block_mdata mdata[CODEX_MAX_BLOCKS];
+#if defined( CFG_DOS ) || defined( CFG_IBMPC )
+#else
+	char * path;
+	ptri path_sz;
+#endif /* defined( CFG_DOS ) || defined( CFG_IBMPC ) */
+	u16 addr_hi[CODEX_MAX_OPEN_BLOCKS];
+	u32 addr_lo[CODEX_MAX_OPEN_BLOCKS];
+	struct codex_block block[CODEX_MAX_OPEN_BLOCKS];
 };
 
 #endif /* INC__CODEXLIB_STATE_H */

@@ -39,11 +39,14 @@ LIBDIRS :=
 FWORKS :=
 
 # sources
-SFILES    :=
-CFILES    :=
-CPPFILES  :=
-PUBHFILES :=
-PRVHFILES :=
+CFILES       := \
+	init.c
+#CFILES.DOS   := \
+#	init2.c
+#CFILES.IBMPC := \
+#	init2.c
+PUBHFILES    :=
+PRVHFILES    :=
 
 # test suite sources
 TES_CFILES    :=
